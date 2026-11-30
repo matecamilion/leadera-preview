@@ -926,7 +926,8 @@
       .dia-movil .paso-hora time {
         margin: 0; padding: 0; border-radius: 0; background: none; color: var(--text-muted);
         font-family: var(--font-display); font-weight: 800; font-variant-numeric: tabular-nums;
-        font-size: clamp(1.1rem, calc((100vw - 48px) / 12), 2.25rem); line-height: 1; letter-spacing: -.02em;
+        /* /14 y no /12: con /12, "12:15" y "16:00" quedaban a 1-2px entre 360 y 430px. */
+        font-size: clamp(1.1rem, calc((100vw - 48px) / 14), 2.25rem); line-height: 1; letter-spacing: -.02em;
       }
       .dia-movil .paso-nombre { font-size: .8125rem; font-weight: 600; line-height: 1.2; color: var(--text-muted); }
       .dia-movil .paso-sep { display: none; }
