@@ -1079,7 +1079,6 @@
     .bdg.frio     { background: var(--c-badge-frio-bg); color: var(--c-frio-ink); }
     .bdg.inactivo { background: var(--c-bg); color: var(--c-inactivo); }
     .bdg.nuevo    { background: var(--c-brand-soft); color: var(--c-primary); }
-    .bdg.ganado   { background: var(--c-badge-ganado-bg); color: var(--c-primary-dark); }
 
     /* Rol: borde y fondo blanco, nunca relleno — así no se confunde con
        la temperatura, que sí es sólida. */
@@ -1121,7 +1120,6 @@
     .dm-av.frio     { background: var(--c-badge-frio-bg); color: var(--c-frio-ink); }
     .dm-av.nuevo    { background: var(--c-brand-soft); color: var(--c-primary); }
     .dm-av.inactivo { background: var(--c-surface-2); color: var(--c-inactivo); }
-    .dm-av.ganado   { background: var(--c-badge-ganado-bg); color: var(--c-primary-dark); }
 
     /* chips de ícono de 28px, por tono */
     .dm-chip {
@@ -1702,11 +1700,9 @@
     @container (width >= 640px) {
       .dm-stats { grid-template-columns: repeat(4, minmax(0,1fr)); }
     }
-    /* Las dos tarjetas lado a lado recién desde 800px de panel: entre
-       640 y 800 cada columna truncaba los nombres ("Martin…", "Ju…"). */
-    @container (width >= 800px) {
-      .dm-pair  { grid-template-columns: repeat(2, minmax(0,1fr)); }
-    }
+    /* Las tarjetas de Mi día (.dm-pair) van siempre en una columna: lado
+       a lado truncaban los nombres, y el panel no llega en ningún ancho
+       a los ~800px en que entrarían dos. */
     @container (width < 640px) {
       .dm-match { grid-template-columns: minmax(0,1fr); gap: 6px; }
       .dm-cross { display: none; }
