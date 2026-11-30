@@ -1870,16 +1870,17 @@
       font-size: var(--fs-sm); color: var(--text-2); line-height: 1.6;
     }
     .plan-notes strong { color: var(--text); font-weight: 600; }
-    .plan-notes a, .faq-a a, .cercania a.link {
+    /* Links de texto de las notas; el botón de Flyers (.btn-ghost) va con su estilo. */
+    .plan-notes a:not(.btn-ghost), .faq-a a, .cercania a.link {
       color: var(--teal); font-weight: 600;
       text-decoration: underline; text-underline-offset: 3px;
       text-decoration-color: rgba(var(--teal-rgb),.4);
       transition: text-decoration-color .18s;
     }
-    .plan-notes a:hover, .faq-a a:hover, .cercania a.link:hover { text-decoration-color: var(--teal); }
+    .plan-notes a:not(.btn-ghost):hover, .faq-a a:hover, .cercania a.link:hover { text-decoration-color: var(--teal); }
     /* Área táctil de 44px: el padding vertical de un link en línea agranda
        la zona que se toca sin mover el renglón. */
-    .plan-notes a, .faq-a a, .cta-footnote a { padding-block: 14px; }
+    .plan-notes a:not(.btn-ghost), .faq-a a, .cta-footnote a { padding-block: 14px; }
     .cercania a.link { padding-block: 9px; }
 
     /* ============================================================
@@ -3293,7 +3294,7 @@
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Formato 1080×1350, pensado para Instagram.</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Además, ficha en PDF de cada propiedad para mandar a compradores o colegas.</li>
       </ul>
-      <p><a href="{{SIGNUP_URL}}" data-cta="flyers">Probar gratis {{TRIAL_DAYS}} días <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
+      <p><a href="{{SIGNUP_URL}}" class="btn-ghost" data-cta="flyers">Probar gratis {{TRIAL_DAYS}} días <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
     </div>
   </div>
 </section>
