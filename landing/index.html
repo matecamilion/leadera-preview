@@ -2098,6 +2098,12 @@
     .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
     .footer-links a { font-size: var(--fs-xs); color: var(--on-dark); transition: color .18s; }
     .footer-links a:hover { color: #fff; }
+    /* Escritorio: 21px de alto no llega a los 24px de WCAG 2.2 (2.5.8).
+       El padding agranda el área de toque y el margen negativo lo
+       compensa, así el renglón no cambia de alto. (≤768 ya tiene 44px.) */
+    @media (min-width: 769px) {
+      .footer-links a { padding-block: 2px; margin-block: -2px; }
+    }
     /* Atribución, no un quinto link de navegación: el filete lo separa
        del grupo sin cambiarle el peso tipográfico. */
     .footer-links a.footer-poyca { padding-left: 18px; border-left: 1px solid rgba(255,255,255,.14); }
