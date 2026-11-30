@@ -595,6 +595,13 @@
     @media (min-width: 640px) {
       .hero-copy { max-width: none; }
     }
+    /* Tablet (una columna con el h1 a todo el ancho): el subtítulo no
+       queda en una tira angosta y el CTA tiene su ancho, alineado a la
+       izquierda como el texto, en vez de ser una barra de lado a lado. */
+    @media (min-width: 640px) and (max-width: 1023px) {
+      .hero-sub { max-width: 52ch; }
+      .btn-hero { align-self: flex-start; max-width: 360px; }
+    }
 
     @media (min-width: 1024px) {
       .hero {
