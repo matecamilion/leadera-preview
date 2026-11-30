@@ -1816,6 +1816,8 @@
     .flyer img { width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: var(--r-md); box-shadow: var(--shadow-md); }
     /* El nombre de la plantilla se lee como rótulo, no como nota: 16–17px,
        peso medio y el color de texto principal (17:1 sobre blanco). */
+    /* Aclaración debajo de los flyers: inmobiliarias y agentes inventados. */
+    .flyer-nota { margin: 16px auto 0; text-align: center; font-size: var(--fs-xs); color: var(--text-muted); }
     .flyer figcaption.plan-desc { font-size: var(--fs-md); font-weight: 500; color: var(--text); }
     /* Pegada a la demo (también blanca): sólo queda el padding de abajo de la demo. */
     #flyers { padding-top: 0; }
@@ -2263,6 +2265,7 @@
       .plan { flex: 0 0 min(84%, 360px); scroll-snap-align: center; }
       .flyer { flex: 0 0 min(72%, 300px); scroll-snap-align: center; }
       .flyer-grid { padding-bottom: 32px; } /* aire para que no se corte la sombra */
+      .flyer-nota { margin-top: 0; }        /* el aire ya lo da el carrusel */
       /* En el carrusel las tarjetas no entran con reveal: las de los
          costados tienen que asomar desde el primer momento. */
       .js .plan.reveal, .js .plan.featured.reveal, .js .flyer.reveal { opacity: 1; transform: none; transition: border-color .22s, box-shadow .22s; }
@@ -3286,6 +3289,7 @@
         <figcaption class="plan-desc">Moderno</figcaption>
       </figure>
     </div>
+    <p class="flyer-nota">Ejemplos hechos con LeadEra. Propiedades y datos ficticios.</p>
 
     <div class="plan-notes reveal">
       <ul class="plan-feats">
