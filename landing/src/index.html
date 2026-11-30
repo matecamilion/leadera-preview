@@ -2314,6 +2314,21 @@
       .ficha-pasos li::before { transition: none; }
     }
 
+    /* ============================================================
+       RENDER DIFERIDO de la demo (content-visibility)
+       El panel de la demo (.demo-main) es la mitad de lo que se dibuja
+       al cargar y está a dos pantallazos: no calcula estilo ni layout
+       hasta que se acerca. Su tamaño no se estima: lo da el frame, que
+       tiene alto fijo, así que nada se mueve cuando se dibuja.
+       - Va en el panel, no en el frame: los modales del kanban
+         (.kb-modal) son hijos del frame y en teléfono son position:
+         fixed a la pantalla; la contención del frame los encerraría.
+       - Las secciones de abajo no llevan: su alto cambia con el ancho
+         y la reserva estimada corría unos píxeles los saltos a #precios
+         y #faq.
+    ============================================================ */
+    .demo-main { content-visibility: auto; contain-intrinsic-size: auto 560px; }
+
   </style>
   <script type="application/ld+json">
   {
