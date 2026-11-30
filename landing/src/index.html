@@ -3465,8 +3465,9 @@
 
 <!-- Ficha de Martina: avanza de estado con el recorrido. En escritorio
      flota; en teléfono es el dock con el CTA. La ficha es decorativa (el
-     recorrido está en el texto de cada sección); el link no. -->
-<div class="ficha ficha-float" id="fichaFloat">
+     recorrido está en el texto de cada sección); el link no. Es un
+     <aside> con nombre para que el link quede dentro de un landmark. -->
+<aside class="ficha ficha-float" id="fichaFloat" aria-label="Probar LeadEra gratis">
   <div class="ficha-info" aria-hidden="true">
     <div class="ficha-top">
       <span class="ficha-av">MB</span>
@@ -3476,7 +3477,7 @@
     <ol class="ficha-pasos"><li></li><li></li><li></li><li></li></ol>
   </div>
   <a class="ficha-cta" href="{{SIGNUP_URL}}" data-cta="dock">Probar gratis</a>
-</div>
+</aside>
 
 <!-- ================================================================
      FOOTER
