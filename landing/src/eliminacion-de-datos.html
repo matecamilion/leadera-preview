@@ -81,32 +81,25 @@
     }
     .logo {
       display: flex; align-items: center; gap: 9px;
-      font-size: 19px; font-weight: 800; letter-spacing: -.5px; color: var(--text);
+      font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: var(--text);
     }
-    .logo-mark {
-      width: 32px; height: 32px; background: var(--teal); border-radius: 8px;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    /* El isotipo es blanco sobre transparente: sobre el nav blanco
-       necesita la tesela teal para verse. */
-    .logo-mark img { width: 20px; height: auto; display: block; }
+    /* Isotipo en teal, la misma geometría que #i-logo de la home. */
+    .logo-mark { width: 26px; height: 27px; flex-shrink: 0; color: var(--teal); }
     .logo .accent { color: var(--teal); }
 
-    .nav-links { display: flex; align-items: center; gap: 22px; list-style: none; }
-    .nav-links a { font-size: 13.5px; font-weight: 500; color: var(--text-2); transition: color .18s; }
-    .nav-links a:hover { color: var(--text); }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
 
     .nav-links a.nav-login {
       font-weight: 600; color: var(--text);
-      padding: 8px 2px;
-      transition: color .18s;
+      padding: 0 2px; transition: color .18s;
     }
     .nav-links a.nav-login:hover { color: var(--teal); }
 
     .nav-links a.nav-cta {
       background: var(--teal); color: #fff;
-      padding: 8px 18px; border-radius: 8px;
-      font-weight: 700; font-size: 13.5px;
+      padding: 0 18px; border-radius: 8px;
+      font-weight: 700; font-size: 14px;
       box-shadow: var(--shadow-teal);
       transition: background .18s, transform .18s, box-shadow .18s;
     }
@@ -114,10 +107,6 @@
       background: var(--teal-dark); color: #fff;
       transform: translateY(-1px);
       box-shadow: var(--shadow-teal-h);
-    }
-    .hamburger {
-      display: none; background: none; border: none;
-      cursor: pointer; padding: 6px; color: var(--text);
     }
 
     /* ============================================================
@@ -205,32 +194,23 @@
     /* ============================================================
        MOBILE RESPONSIVE
     ============================================================ */
-    @media (max-width: 1040px) {
-      .nav-links { gap: 18px; }
-    }
-
+    /* Teléfono: logo y los dos accesos en una línea. Debajo de 375px
+       queda solo el isotipo (el link conserva su aria-label). */
     @media (max-width: 920px) {
-      .nav-links { display: none; }
-      .nav-links.open {
-        display: flex; flex-direction: column; align-items: stretch; gap: 0;
-        position: absolute; top: 64px; left: 0; right: 0; z-index: 99;
-        background: #fff; padding: 8px 20px 18px;
-        border-bottom: 1px solid var(--border);
-        box-shadow: 0 10px 28px rgba(15,23,42,.08);
-      }
-      .nav-links.open a { display: block; padding: 12px 2px; font-size: 15px; }
-      .nav-links.open a.nav-login {
-        border-top: 1px solid var(--border-faint);
-        margin-top: 6px; padding-top: 15px;
-      }
-      .nav-links.open a.nav-cta {
-        text-align: center; margin-top: 12px;
-        padding: 13px 18px; font-size: 15px;
-      }
-      .hamburger { display: block; }
+      .logo { min-height: 44px; }
+    }
+    @media (max-width: 420px) {
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 13.5px; }
+      .nav-links a.nav-cta { font-size: 13.5px; padding: 0 14px; }
+    }
+    @media (max-width: 374px) {
+      .logo-word { display: none; }
     }
 
     @media (max-width: 580px) {
+      .nav-inner { height: 60px; }
+      .site-nav { padding: 0 16px; }
       .legal { padding: 52px 20px 88px; }
       .legal-head { padding-bottom: 28px; }
       .legal h2 { font-size: 19px; margin-top: 42px; }
@@ -251,32 +231,19 @@
 <body>
 
 <!-- ================================================================
-     NAV
-     Los anchors de secciones vuelven a index.html. El logo lleva a
-     la home: acá no hay otra forma de volver sin usar el menú.
+     NAV — el mismo de la home: logo, "Iniciar sesión" como link de
+     texto y "Probar gratis". El logo vuelve a la home.
 ================================================================ -->
-<nav class="site-nav">
+<nav class="site-nav" aria-label="Principal">
   <div class="nav-inner">
-    <a href="index.html" class="logo" aria-label="LeadEra — volver al inicio">
-      <div class="logo-mark">
-        <img src="leadera-logo-icon.svg" alt="LeadEra" width="317" height="327">
-      </div>
-      <span>Lead<span class="accent">Era</span></span>
+    <a class="logo" href="index.html" aria-label="LeadEra, volver al inicio">
+      <svg class="logo-mark" width="26" height="27" viewBox="2.9 2.9 42.1 43.5" aria-hidden="true"><g transform="rotate(45 24 24)" fill="currentColor" stroke="none"><path d="M9 12.5A3.5 3.5 0 0 1 12.5 9H22v13H9Z"/><path d="M9 26h13v13h-9.5A3.5 3.5 0 0 1 9 35.5Z"/><path d="M26 26h9.5a3.5 3.5 0 0 1 3.5 3.5V39H26Z"/><path d="M26 9h9.5a3.5 3.5 0 0 1 3.5 3.5V22H26Z" opacity=".32"/></g></svg>
+      <span class="logo-word">Lead<span class="accent">Era</span></span>
     </a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="index.html#problema">El problema</a></li>
-      <li><a href="index.html#como-funciona">Cómo funciona</a></li>
-      <li><a href="index.html#features">Funcionalidades</a></li>
-      <li><a href="{{LOGIN_URL}}" class="nav-login">Iniciar sesión</a></li>
-      <li><a href="{{WHATSAPP_URL_DEMO}}" class="nav-cta">Agendar demo</a></li>
-    </ul>
-    <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-        <rect y="3" width="20" height="2" rx="1"/>
-        <rect y="9" width="20" height="2" rx="1"/>
-        <rect y="15" width="20" height="2" rx="1"/>
-      </svg>
-    </button>
+    <div class="nav-links">
+      <a href="{{LOGIN_URL}}" class="nav-login">Iniciar sesión</a>
+      <a href="{{SIGNUP_URL}}" class="nav-cta">Probar gratis</a>
+    </div>
   </div>
 </nav>
 
@@ -358,26 +325,5 @@
   </div>
 </footer>
 
-<script>
-  /* ----------------------------------------------------------------
-     Mobile nav toggle — igual que index.html
-  ---------------------------------------------------------------- */
-  const ham = document.getElementById('hamburger');
-  const navLinks = document.getElementById('navLinks');
-
-  ham.addEventListener('click', () => {
-    const open = navLinks.classList.toggle('open');
-    ham.setAttribute('aria-expanded', String(open));
-    ham.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-  });
-
-  navLinks.addEventListener('click', e => {
-    if (e.target.closest('a')) {
-      navLinks.classList.remove('open');
-      ham.setAttribute('aria-expanded', 'false');
-      ham.setAttribute('aria-label', 'Abrir menú');
-    }
-  });
-</script>
 </body>
 </html>
