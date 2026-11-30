@@ -2215,6 +2215,12 @@
         overscroll-behavior-x: contain;
       }
       .demo-nav::-webkit-scrollbar { display: none; }
+      /* Pista de que hay más pestañas: el borde derecho se funde mientras
+         quede algo por deslizar (la clase la pone el script). */
+      .demo-nav.hay-mas {
+        -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+        mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+      }
       .demo-nav-item {
         width: auto; flex-shrink: 0; scroll-snap-align: start;
         min-height: 44px; padding: 0 14px; border-radius: 999px;
@@ -3753,6 +3759,25 @@
     const dia = document.getElementById('como-funciona');
     if (dia) new IntersectionObserver(es => { diaVisible = es[es.length - 1].isIntersecting; decidir(); }).observe(dia);
     escritorio.addEventListener('change', decidir);
+  })();
+
+  /* ----------------------------------------------------------------
+     Pestañas de la demo en teléfono: .hay-mas mientras quede tira por
+     deslizar (el CSS funde el borde derecho solo con esa clase).
+  ---------------------------------------------------------------- */
+  (() => {
+    const nav = document.querySelector('.demo-nav');
+    if (!nav) return;
+    let pendiente = false;
+    const medir = () => {
+      pendiente = false;
+      nav.classList.toggle('hay-mas', nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 2);
+    };
+    const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(medir); } };
+    nav.addEventListener('scroll', pedir, { passive: true });
+    addEventListener('resize', pedir);
+    if (document.fonts) document.fonts.ready.then(pedir);
+    pedir();
   })();
 
   /* ----------------------------------------------------------------
