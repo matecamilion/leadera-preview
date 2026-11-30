@@ -2030,6 +2030,16 @@
       transition: opacity .45s var(--ease-out-expo), transform .6s var(--ease-out-expo);
     }
     .js .ficha-float.is-on { opacity: 1; transform: none; }
+    /* De 769px en adelante la ficha flotante pisaba el contenido (CTA,
+       flyers, testimonios, precios, FAQ). Solo se muestra cuando entra en
+       el margen lateral libre: el contenedor es de 1200px, así que el
+       contenido arranca en (100vw - 1200px) / 2, y la ficha necesita
+       20px de borde + 272px + 16px de aire = 308px → 1816px, más 16px por
+       la barra de scroll clásica de escritorio → desde 1832px.
+       El dock de teléfono (hasta 768px) no cambia. */
+    @media (min-width: 769px) and (max-width: 1831px) {
+      .js .ficha-float { display: none; }
+    }
 
     /* La ficha que cierra, en el CTA final: en su versión completa. */
     .ficha-final { width: 100%; max-width: 380px; justify-self: end; padding: 20px 22px 22px; border-radius: 16px; }
