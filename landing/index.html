@@ -1396,9 +1396,9 @@ entries.forEach(e => { if (e.isIntersecting) marcar(planes.indexOf(e.target)); }
 planes.forEach(p => visto.observe(p));
 }
 })();</script>
-<script>(() => {
+<script>function iniciarDemo() {
 const frame = document.querySelector('.demo-frame');
-if (!frame) return;
+if (!frame) return null;
 const F = window.FECHAS;
 const TEMP = { caliente: 'Caliente', tibio: 'Tibio', frio: 'Frío', inactivo: 'Inactivo', nuevo: 'Nuevo' };
 const ROL  = { comprador: 'Comprador', vendedor: 'Vendedor', ambos: 'Compra y vende' };
@@ -2104,10 +2104,38 @@ subir();
 const esperando = [];
 const avisar = () => esperando.splice(0).forEach(cb => cb());
 ['pointerdown', 'keydown', 'change'].forEach(t => frame.addEventListener(t, avisar));
-window.LeadEraDemo = {
+return {
 irAPaso(n) { PASOS[n]?.(); },
 alTocar(cb) { esperando.push(cb); }
 };
+}
+(() => {
+const frame = document.querySelector('.demo-frame');
+const sec = document.getElementById('como-funciona') || frame;
+let api = null, pasoPendiente = null, arrancando = true;
+const tocar = [];
+const arrancar = () => {
+if (api) return api;
+api = iniciarDemo() || { irAPaso() {}, alTocar() {} };
+tocar.splice(0).forEach(cb => api.alTocar(cb));
+if (pasoPendiente !== null) api.irAPaso(pasoPendiente);
+if (io) io.disconnect();
+sec.removeEventListener('pointerdown', arrancar, true);
+sec.removeEventListener('focusin', arrancar, true);
+return api;
+};
+window.LeadEraDemo = {
+irAPaso(n) { if (api || !arrancando) arrancar().irAPaso(n); else pasoPendiente = n; },
+alTocar(cb) { if (api) api.alTocar(cb); else tocar.push(cb); }
+};
+if (!frame) return;
+let io = null;
+if (location.hash || !('IntersectionObserver' in window)) { arrancar(); return; }
+io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) arrancar(); }, { rootMargin: '600px 0px' });
+io.observe(frame);
+sec.addEventListener('pointerdown', arrancar, true);
+sec.addEventListener('focusin', arrancar, true);
+addEventListener('DOMContentLoaded', () => { arrancando = false; }, { once: true });
 })();</script>
 
 <script>(() => {

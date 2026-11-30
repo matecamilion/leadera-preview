@@ -3870,10 +3870,13 @@
 /* ------------------------------------------------------------------
    DEMO NAVEGABLE — cambio de panel, filtros del listado y drill-down
    a la ficha. Sin backend: los datos de abajo son fijos.
+
+   Arranca diferida (ver "Arranque diferido" al final del script): el
+   HTML de la demo ya está en la página; esto solo le da vida.
 ------------------------------------------------------------------ */
-(() => {
+function iniciarDemo() {
   const frame = document.querySelector('.demo-frame');
-  if (!frame) return;
+  if (!frame) return null;
 
   // Fechas relativas a hoy (ver FECHAS en el primer script).
   const F = window.FECHAS;
@@ -4654,11 +4657,54 @@
   const avisar = () => esperando.splice(0).forEach(cb => cb());
   ['pointerdown', 'keydown', 'change'].forEach(t => frame.addEventListener(t, avisar));
 
-  window.LeadEraDemo = {
+  return {
     irAPaso(n) { PASOS[n]?.(); },
     // cb se llama una vez, en el próximo toque del visitante; para seguir escuchando hay que volver a registrarlo.
     alTocar(cb) { esperando.push(cb); }
   };
+}
+
+/* ------------------------------------------------------------------
+   Arranque diferido de la demo. Armarla cuesta (cientos de nodos y
+   listeners) y está a dos pantallazos del inicio, así que arranca:
+   - cuando el frame queda a 600px de la pantalla,
+   - o en el primer toque/foco dentro de la sección (en captura: el
+     evento sigue su camino y llega a la demo ya armada),
+   - o enseguida si la página abre con un #ancla (puede caer a la vista).
+   Mientras tanto, window.LeadEraDemo guarda lo que le pide "Un día":
+   el último paso y los alTocar, y los aplica al arrancar.
+------------------------------------------------------------------ */
+(() => {
+  const frame = document.querySelector('.demo-frame');
+  const sec = document.getElementById('como-funciona') || frame;
+  let api = null, pasoPendiente = null, arrancando = true;
+  const tocar = [];
+  const arrancar = () => {
+    if (api) return api;
+    api = iniciarDemo() || { irAPaso() {}, alTocar() {} };
+    tocar.splice(0).forEach(cb => api.alTocar(cb));
+    if (pasoPendiente !== null) api.irAPaso(pasoPendiente);
+    if (io) io.disconnect();
+    sec.removeEventListener('pointerdown', arrancar, true);
+    sec.removeEventListener('focusin', arrancar, true);
+    return api;
+  };
+  window.LeadEraDemo = {
+    // Al cargar, "Un día" pone el paso inicial: se guarda. Después (un
+    // toque en la línea de tiempo, la guía de escritorio) arranca ya.
+    irAPaso(n) { if (api || !arrancando) arrancar().irAPaso(n); else pasoPendiente = n; },
+    alTocar(cb) { if (api) api.alTocar(cb); else tocar.push(cb); }
+  };
+  if (!frame) return;
+  let io = null;
+  if (location.hash || !('IntersectionObserver' in window)) { arrancar(); return; }
+  io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) arrancar(); }, { rootMargin: '600px 0px' });
+  io.observe(frame);
+  sec.addEventListener('pointerdown', arrancar, true);
+  sec.addEventListener('focusin', arrancar, true);
+  // Termina la carga de los scripts de la página: de acá en más un
+  // irAPaso viene de una acción del visitante.
+  addEventListener('DOMContentLoaded', () => { arrancando = false; }, { once: true });
 })();
 </script>
 
