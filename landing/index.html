@@ -2189,6 +2189,9 @@
         box-shadow: var(--shadow-teal);
       }
       body.dock-on { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+      /* Con el dock a la vista, el foco del teclado y los saltos a anclas
+         dejan lo que muestran por encima del dock, no debajo. */
+      html:has(body.dock-on) { scroll-padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
 
       /* — demo: pestañas para el pulgar (con JS, la sección fija el alto y el scroll del marco) — */
       .demo-main { max-height: none; overflow: visible; }
