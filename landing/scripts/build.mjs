@@ -161,7 +161,9 @@ const check = process.argv.includes('--check');
 const errors = [];
 
 for (const page of PAGES) {
-  const source = await readFile(join(ROOT, 'src', page), 'utf8');
+  // Con core.autocrlf los archivos pueden estar en CRLF: se trabaja en LF
+  // y el --check compara sin mirar los finales de línea.
+  const source = (await readFile(join(ROOT, 'src', page), 'utf8')).replace(/\r\n/g, '\n');
   const output = limpiar(source.replace(/\{\{([A-Z0-9_]+)\}\}/g, (marker, key) => (key in values ? String(values[key]) : marker)));
   const leftover = output.match(/\{\{[^{}]*\}\}/g);
   if (leftover) {
@@ -171,7 +173,7 @@ for (const page of PAGES) {
   const target = join(ROOT, page);
   if (check) {
     const current = await readFile(target, 'utf8').catch(() => null);
-    if (current !== output) errors.push(`${page}: desactualizado (correr node scripts/build.mjs)`);
+    if (current === null || current.replace(/\r\n/g, '\n') !== output) errors.push(`${page}: desactualizado (correr node scripts/build.mjs)`);
   } else {
     await writeFile(target, output);
   }
