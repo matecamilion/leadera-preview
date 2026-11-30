@@ -23,250 +23,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Términos de Servicio — LeadEra">
   <meta name="twitter:description" content="Condiciones de uso del CRM LeadEra para inmobiliarias y agentes inmobiliarios.">
-  <meta name="twitter:image" content="https://www.leadera.com.ar/og-leadera.png">
-  <!-- Las mismas fuentes de la home, servidas desde /fonts (licencia OFL
-       ahí mismo). Se precargan las dos: el primer pantallazo usa ambas. -->
+  <meta name="twitter:image" content="https://www.leadera.com.ar/og-leadera.png">
   <link rel="preload" as="font" type="font/woff2" href="/fonts/schibsted-grotesk-latin-var.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/public-sans-latin-var.woff2" crossorigin>
-  <style>
-    /* ============================================================
-       FUENTES — igual que index.html (caras Fallback incluidas,
-       para que el swap no mueva el texto).
-    ============================================================ */
-    @font-face {
-      font-family: 'Public Sans';
-      src: url('/fonts/public-sans-latin-var.woff2') format('woff2');
-      font-weight: 400 700; font-style: normal; font-display: swap;
-    }
-    @font-face {
-      font-family: 'Schibsted Grotesk';
-      src: url('/fonts/schibsted-grotesk-latin-var.woff2') format('woff2');
-      font-weight: 700 800; font-style: normal; font-display: swap;
-    }
-    @font-face {
-      font-family: 'Public Sans Fallback';
-      src: local('Arial'), local('Roboto'), local('Helvetica Neue');
-      size-adjust: 103.5%; ascent-override: 91.8%; descent-override: 21.7%; line-gap-override: 0%;
-    }
-    @font-face {
-      font-family: 'Schibsted Grotesk Fallback';
-      src: local('Arial Bold'), local('Arial'), local('Roboto'), local('Helvetica Neue');
-      font-weight: 700 800;
-      size-adjust: 101%; ascent-override: 96.7%; descent-override: 25.5%; line-gap-override: 0%;
-    }
-
-    /* ============================================================
-       TOKENS — subconjunto de index.html. Si cambia la escala allá,
-       hay que traerla acá a mano: estas páginas no comparten hoja.
-    ============================================================ */
-    :root {
-      --teal:          #0F6E5C;
-      --teal-bright:   #1A937C;
-      --teal-dark:     #0C5A4B;
-      --teal-faint:    #ECFBF8;
-      --teal-rgb:        15,110,92;
-
-      --bg:            #F7F8FA;
-      --text:          #0f172a;
-      --text-2:        #475569;
-      --text-muted:    #626F84;
-      --border:        #e2e8f0;
-      --border-faint:  #f1f5f9;
-      --dark:          #0f172a;
-      --on-dark-dim:   #7f8ea3;
-      --amber:         #f97316;
-
-      --shadow-teal:   0 4px 16px rgba(var(--teal-rgb),.24);
-      --shadow-teal-h: 0 8px 26px rgba(var(--teal-rgb),.32);
-      --font:         'Public Sans', 'Public Sans Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
-      --font-display: 'Schibsted Grotesk', 'Schibsted Grotesk Fallback', 'Public Sans', system-ui, sans-serif;
-      --max-w: 1200px;
-      --read-w: 720px;
-    }
-
-    /* ============================================================
-       RESET
-    ============================================================ */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-    body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.6; }
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
-    :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
-
-    /* ============================================================
-       NAV — igual que index.html
-    ============================================================ */
-    .site-nav {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(255,255,255,.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding: 0 24px;
-    }
-    .nav-inner {
-      max-width: var(--max-w); margin: 0 auto;
-      height: 64px; display: flex; align-items: center; justify-content: space-between;
-    }
-    .logo {
-      display: flex; align-items: center; gap: 9px;
-      font-family: var(--font-display);
-      font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: var(--text);
-    }
-    /* Isotipo en teal, la misma geometría que #i-logo de la home. */
-    .logo-mark { width: 26px; height: 27px; flex-shrink: 0; color: var(--teal); }
-    .logo .accent { color: var(--teal); }
-
-    .nav-links { display: flex; align-items: center; gap: 22px; }
-    .nav-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
-
-    .nav-links a.nav-login {
-      font-weight: 600; color: var(--text);
-      padding: 0 2px; transition: color .18s;
-    }
-    .nav-links a.nav-login:hover { color: var(--teal); }
-
-    .nav-links a.nav-cta {
-      background: var(--teal); color: #fff;
-      padding: 0 18px; border-radius: 8px;
-      font-weight: 700; font-size: 14px;
-      box-shadow: var(--shadow-teal);
-      transition: background .18s, transform .18s, box-shadow .18s;
-    }
-    .nav-links a.nav-cta:hover {
-      background: var(--teal-dark); color: #fff;
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-teal-h);
-    }
-
-    /* ============================================================
-       TEXTO LEGAL
-
-       Columna de lectura de 720px, no el --max-w de 1200: con el
-       cuerpo a 16px eso da ~75 caracteres por renglón.
-    ============================================================ */
-    .legal {
-      max-width: var(--read-w); margin: 0 auto;
-      padding: 80px 24px 120px;
-      overflow-wrap: break-word;
-    }
-    .legal h1, .legal h2, .legal h3 { font-family: var(--font-display); }
-    .legal h1 {
-      font-size: clamp(30px, 5vw, 42px); font-weight: 800;
-      letter-spacing: -1.2px; line-height: 1.12;
-      color: var(--text);
-    }
-    .legal-meta {
-      margin-top: 14px; font-size: 14px; color: var(--text-muted);
-    }
-    .legal-head {
-      padding-bottom: 36px; margin-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .legal h2 {
-      font-size: 21px; font-weight: 700; letter-spacing: -.4px; line-height: 1.3;
-      color: var(--text);
-      margin-top: 52px; margin-bottom: 14px;
-    }
-    .legal h3 {
-      font-size: 16.5px; font-weight: 700; line-height: 1.4;
-      color: var(--text-2);
-      margin-top: 30px; margin-bottom: 10px;
-    }
-    .legal p,
-    .legal li { font-size: 16px; line-height: 1.75; color: var(--text); }
-    .legal p + p { margin-top: 14px; }
-    .legal ul, .legal ol { margin: 14px 0 14px 22px; }
-    .legal li + li { margin-top: 8px; }
-    .legal li::marker { color: var(--teal); }
-    .legal ul + p, .legal ol + p { margin-top: 14px; }
-    .legal strong { font-weight: 650; }
-    .legal a {
-      color: var(--teal); font-weight: 500;
-      text-decoration: underline; text-decoration-thickness: 1px;
-      text-underline-offset: 3px; text-decoration-color: rgba(var(--teal-rgb),.35);
-      transition: text-decoration-color .18s;
-    }
-    .legal a:hover { text-decoration-color: var(--teal); }
-    .legal hr { border: none; border-top: 1px solid var(--border); margin: 44px 0; }
-
-    /* ============================================================
-       FOOTER — igual que index.html
-    ============================================================ */
-    footer {
-      background: var(--dark); border-top: 1px solid rgba(255,255,255,.06);
-      padding: 36px 24px;
-    }
-    .footer-inner {
-      max-width: var(--max-w); margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 16px;
-    }
-    .footer-logo {
-      display: flex; align-items: center; gap: 8px;
-      font-family: var(--font-display);
-      font-size: 15px; font-weight: 800; color: #fff; letter-spacing: -.4px;
-    }
-    /* Sobre el footer oscuro el isotipo va directo, sin tesela. */
-    .footer-logo-mark {
-      width: 24px; height: 24px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .footer-logo-mark img { width: 22px; height: auto; display: block; }
-    .footer-copy { font-size: 12.5px; color: var(--on-dark-dim); }
-    .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
-    .footer-links a { font-size: 12.5px; color: var(--on-dark-dim); transition: color .18s; }
-    .footer-links a:hover { color: var(--teal-bright); }
-    .footer-links a.footer-poyca {
-      padding-left: 18px;
-      border-left: 1px solid rgba(255,255,255,.12);
-    }
-
-    /* ============================================================
-       MOBILE RESPONSIVE
-    ============================================================ */
-    /* Teléfono: logo y los dos accesos en una línea. Debajo de 375px
-       queda solo el isotipo (el link conserva su aria-label). */
-    @media (max-width: 920px) {
-      .logo { min-height: 44px; }
-    }
-    @media (max-width: 420px) {
-      .nav-links { gap: 14px; }
-      .nav-links a { font-size: 13.5px; }
-      .nav-links a.nav-cta { font-size: 13.5px; padding: 0 14px; }
-    }
-    @media (max-width: 374px) {
-      .logo-word { display: none; }
-    }
-
-    @media (max-width: 580px) {
-      .nav-inner { height: 60px; }
-      .site-nav { padding: 0 16px; }
-      .legal { padding: 52px 20px 88px; }
-      .legal-head { padding-bottom: 28px; }
-      .legal h2 { font-size: 19px; margin-top: 42px; }
-      .legal p, .legal li { font-size: 15.5px; }
-
-      .footer-links { row-gap: 12px; }
-      .footer-links a.footer-poyca {
-        flex-basis: 100%; padding-left: 0; border-left: none;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .nav-links a.nav-cta:hover { transform: none !important; }
-    }
-  </style>
+  <style>@font-face{font-family:'Public Sans';src:url('/fonts/public-sans-latin-var.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}@font-face{font-family:'Schibsted Grotesk';src:url('/fonts/schibsted-grotesk-latin-var.woff2') format('woff2');font-weight:700 800;font-style:normal;font-display:swap}@font-face{font-family:'Public Sans Fallback';src:local('Arial'),local('Roboto'),local('Helvetica Neue');size-adjust:103.5%;ascent-override:91.8%;descent-override:21.7%;line-gap-override:0%}@font-face{font-family:'Schibsted Grotesk Fallback';src:local('Arial Bold'),local('Arial'),local('Roboto'),local('Helvetica Neue');font-weight:700 800;size-adjust:101%;ascent-override:96.7%;descent-override:25.5%;line-gap-override:0%}:root{--teal:#0F6E5C;--teal-bright:#1A937C;--teal-dark:#0C5A4B;--teal-faint:#ECFBF8;--teal-rgb:15,110,92;--bg:#F7F8FA;--text:#0f172a;--text-2:#475569;--text-muted:#626F84;--border:#e2e8f0;--border-faint:#f1f5f9;--dark:#0f172a;--on-dark-dim:#7f8ea3;--amber:#f97316;--shadow-teal:0 4px 16px rgba(var(--teal-rgb),.24);--shadow-teal-h:0 8px 26px rgba(var(--teal-rgb),.32);--font:'Public Sans','Public Sans Fallback',system-ui,-apple-system,'Segoe UI',sans-serif;--font-display:'Schibsted Grotesk','Schibsted Grotesk Fallback','Public Sans',system-ui,sans-serif;--max-w:1200px;--read-w:720px}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;overflow-x:hidden}body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}.site-nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:0 24px}.nav-inner{max-width:var(--max-w);margin:0 auto;height:64px;display:flex;align-items:center;justify-content:space-between}.logo{display:flex;align-items:center;gap:9px;font-family:var(--font-display);font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--text)}.logo-mark{width:26px;height:27px;flex-shrink:0;color:var(--teal)}.logo .accent{color:var(--teal)}.nav-links{display:flex;align-items:center;gap:22px}.nav-links a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}.nav-links a.nav-login{font-weight:600;color:var(--text);padding:0 2px;transition:color .18s}.nav-links a.nav-login:hover{color:var(--teal)}.nav-links a.nav-cta{background:var(--teal);color:#fff;padding:0 18px;border-radius:8px;font-weight:700;font-size:14px;box-shadow:var(--shadow-teal);transition:background .18s,transform .18s,box-shadow .18s}.nav-links a.nav-cta:hover{background:var(--teal-dark);color:#fff;transform:translateY(-1px);box-shadow:var(--shadow-teal-h)}.legal{max-width:var(--read-w);margin:0 auto;padding:80px 24px 120px;overflow-wrap:break-word}.legal h1,.legal h2,.legal h3{font-family:var(--font-display)}.legal h1{font-size:clamp(30px,5vw,42px);font-weight:800;letter-spacing:-1.2px;line-height:1.12;color:var(--text)}.legal-meta{margin-top:14px;font-size:14px;color:var(--text-muted)}.legal-head{padding-bottom:36px;margin-bottom:8px;border-bottom:1px solid var(--border)}.legal h2{font-size:21px;font-weight:700;letter-spacing:-.4px;line-height:1.3;color:var(--text);margin-top:52px;margin-bottom:14px}.legal h3{font-size:16.5px;font-weight:700;line-height:1.4;color:var(--text-2);margin-top:30px;margin-bottom:10px}.legal p,.legal li{font-size:16px;line-height:1.75;color:var(--text)}.legal p + p{margin-top:14px}.legal ul,.legal ol{margin:14px 0 14px 22px}.legal li + li{margin-top:8px}.legal li::marker{color:var(--teal)}.legal ul + p,.legal ol + p{margin-top:14px}.legal strong{font-weight:650}.legal a{color:var(--teal);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(var(--teal-rgb),.35);transition:text-decoration-color .18s}.legal a:hover{text-decoration-color:var(--teal)}.legal hr{border:none;border-top:1px solid var(--border);margin:44px 0}footer{background:var(--dark);border-top:1px solid rgba(255,255,255,.06);padding:36px 24px}.footer-inner{max-width:var(--max-w);margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}.footer-logo{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:15px;font-weight:800;color:#fff;letter-spacing:-.4px}.footer-logo-mark{width:24px;height:24px;flex-shrink:0;display:flex;align-items:center;justify-content:center}.footer-logo-mark img{width:22px;height:auto;display:block}.footer-copy{font-size:12.5px;color:var(--on-dark-dim)}.footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:18px}.footer-links a{font-size:12.5px;color:var(--on-dark-dim);transition:color .18s}.footer-links a:hover{color:var(--teal-bright)}.footer-links a.footer-poyca{padding-left:18px;border-left:1px solid rgba(255,255,255,.12)}@media (max-width:920px){.logo{min-height:44px}}@media (max-width:420px){.nav-links{gap:14px}.nav-links a{font-size:13.5px}.nav-links a.nav-cta{font-size:13.5px;padding:0 14px}}@media (max-width:374px){.logo-word{display:none}}@media (max-width:580px){.nav-inner{height:60px}.site-nav{padding:0 16px}.legal{padding:52px 20px 88px}.legal-head{padding-bottom:28px}.legal h2{font-size:19px;margin-top:42px}.legal p,.legal li{font-size:15.5px}.footer-links{row-gap:12px}.footer-links a.footer-poyca{flex-basis:100%;padding-left:0;border-left:none}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.nav-links a.nav-cta:hover{transform:none !important}}</style>
 </head>
 <body>
-
-<!-- ================================================================
-     NAV — el mismo de la home: logo, "Iniciar sesión" como link de
-     texto y "Probar gratis". El logo vuelve a la home.
-================================================================ -->
+
 <nav class="site-nav" aria-label="Principal">
   <div class="nav-inner">
     <a class="logo" href="index.html" aria-label="LeadEra, volver al inicio">
@@ -279,10 +42,7 @@
     </div>
   </div>
 </nav>
-
-<!-- ================================================================
-     CONTENIDO
-================================================================ -->
+
 <main class="legal">
   <header class="legal-head">
     <h1>Términos de Servicio de LeadEra</h1>
@@ -414,10 +174,7 @@
   <p>Ante cualquier consulta sobre estos Términos, escribinos a
     <strong><a href="mailto:leaderacrm@gmail.com">leaderacrm@gmail.com</a></strong>.</p>
 </main>
-
-<!-- ================================================================
-     FOOTER
-================================================================ -->
+
 <footer>
   <div class="footer-inner">
     <div class="footer-logo">
