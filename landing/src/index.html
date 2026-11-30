@@ -1814,6 +1814,9 @@
     /* Flyers de ejemplo: 4:5 a pelo, con la leyenda abajo (.plan-desc). */
     .flyer { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
     .flyer img { width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: var(--r-md); box-shadow: var(--shadow-md); }
+    /* El nombre de la plantilla se lee como rótulo, no como nota: 16–17px,
+       peso medio y el color de texto principal (17:1 sobre blanco). */
+    .flyer figcaption.plan-desc { font-size: var(--fs-md); font-weight: 500; color: var(--text); }
     /* Pegada a la demo (también blanca): sólo queda el padding de abajo de la demo. */
     #flyers { padding-top: 0; }
     #flyers .plan-feats li { text-align: left; }
