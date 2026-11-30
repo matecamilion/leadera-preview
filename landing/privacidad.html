@@ -22,10 +22,37 @@
   <meta name="twitter:title" content="Política de Privacidad — LeadEra">
   <meta name="twitter:description" content="Cómo LeadEra recopila, usa y protege los datos personales de las inmobiliarias y agentes que usan el CRM.">
   <meta name="twitter:image" content="https://www.leadera.com.ar/types-of-real-estate-overview-scaled.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Las mismas fuentes de la home, servidas desde /fonts (licencia OFL
+       ahí mismo). Se precargan las dos: el primer pantallazo usa ambas. -->
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/schibsted-grotesk-latin-var.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/public-sans-latin-var.woff2" crossorigin>
   <style>
+    /* ============================================================
+       FUENTES — igual que index.html (caras Fallback incluidas,
+       para que el swap no mueva el texto).
+    ============================================================ */
+    @font-face {
+      font-family: 'Public Sans';
+      src: url('/fonts/public-sans-latin-var.woff2') format('woff2');
+      font-weight: 400 700; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Schibsted Grotesk';
+      src: url('/fonts/schibsted-grotesk-latin-var.woff2') format('woff2');
+      font-weight: 700 800; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Public Sans Fallback';
+      src: local('Arial'), local('Roboto'), local('Helvetica Neue');
+      size-adjust: 103.5%; ascent-override: 91.8%; descent-override: 21.7%; line-gap-override: 0%;
+    }
+    @font-face {
+      font-family: 'Schibsted Grotesk Fallback';
+      src: local('Arial Bold'), local('Arial'), local('Roboto'), local('Helvetica Neue');
+      font-weight: 700 800;
+      size-adjust: 101%; ascent-override: 96.7%; descent-override: 25.5%; line-gap-override: 0%;
+    }
+
     /* ============================================================
        TOKENS — subconjunto de index.html. Si cambia la escala allá,
        hay que traerla acá a mano: estas páginas no comparten hoja.
@@ -49,7 +76,8 @@
 
       --shadow-teal:   0 4px 16px rgba(var(--teal-rgb),.24);
       --shadow-teal-h: 0 8px 26px rgba(var(--teal-rgb),.32);
-      --font: 'Inter', -apple-system, sans-serif;
+      --font:         'Public Sans', 'Public Sans Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-display: 'Schibsted Grotesk', 'Schibsted Grotesk Fallback', 'Public Sans', system-ui, sans-serif;
       --max-w: 1200px;
       --read-w: 720px;
     }
@@ -81,6 +109,7 @@
     }
     .logo {
       display: flex; align-items: center; gap: 9px;
+      font-family: var(--font-display);
       font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: var(--text);
     }
     /* Isotipo en teal, la misma geometría que #i-logo de la home. */
@@ -120,6 +149,7 @@
       padding: 80px 24px 120px;
       overflow-wrap: break-word;
     }
+    .legal h1, .legal h2, .legal h3 { font-family: var(--font-display); }
     .legal h1 {
       font-size: clamp(30px, 5vw, 42px); font-weight: 800;
       letter-spacing: -1.2px; line-height: 1.12;
@@ -174,6 +204,7 @@
     }
     .footer-logo {
       display: flex; align-items: center; gap: 8px;
+      font-family: var(--font-display);
       font-size: 15px; font-weight: 800; color: #fff; letter-spacing: -.4px;
     }
     /* Sobre el footer oscuro el isotipo va directo, sin tesela. */
@@ -427,9 +458,8 @@
     publicidad (no usamos Google Analytics, Meta Pixel, Google Tag Manager
     ni herramientas similares). La aplicación guarda únicamente tu sesión
     de inicio en el almacenamiento local de tu navegador (localStorage),
-    necesaria para mantenerte conectado. La landing carga la tipografía
-    desde Google Fonts, por lo que Google recibe la dirección IP de quien
-    visita el sitio.</p>
+    necesaria para mantenerte conectado. Las tipografías de la landing se
+    sirven desde nuestro propio sitio, sin cargar recursos de Google.</p>
 
   <h2>13. Cambios a esta política</h2>
   <p>Podemos actualizar esta política ocasionalmente. Si hacemos cambios
